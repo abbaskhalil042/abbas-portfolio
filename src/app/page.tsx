@@ -1,29 +1,21 @@
-import ContactMe from "./components/ContactMe";
-import GetInTouch from "./components/GetInTouch";
-import Hero from "./components/Hero";
-import HowIWorked from "./components/HowIWorked";
-import Projects from "./components/Projects";
-import Sidebar from "./components/Sidebar";
-import Skills from "./components/Skills";
+import { About } from "@/components/home/About";
+import { Experience } from "@/components/home/Experience";
+import { Hero } from "@/components/home/Hero";
+import { Projects } from "@/components/home/Projects";
+import { Skills } from "@/components/home/Skills";
+import { Contact } from "@/components/Contact";
 
-
-const page = () => {
+export default function HomePage() {
   return (
-    <main className=" w-full h-screen m-auto  ">
-      {/* <div className="w-1/6 text-white h-screen ">
-        <Sidebar />
-      </div> */}
-      {/* <div className=" w-5/6  h-screen"> */}
-      <div>
+    <>
+      <main id="main">
         <Hero />
-        <Projects /> 
-        {/* <Skills /> */}
-        {/* <HowIWorked/> */}
-        {/* <GetInTouch/> */}
-        {/* <ContactMe/> */}
-      </div>
-      {/* </div> */}
-    </main>
+        <About />
+        <Projects />
+        <Skills />
+        <Experience />
+      </main>
+      <Contact />
+    </>
   );
-};
-export default page;
+}

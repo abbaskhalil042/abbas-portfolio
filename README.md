@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Abbas Khalil — Portfolio
 
-## Getting Started
-
-First, run the development server:
+Personal portfolio and engineering case studies. Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS, Framer Motion and Lenis. Tech logos come from Simple Icons (CC0).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build (fully static)
+npm run lint     # ESLint 9 flat config (eslint.config.mjs)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/
+    page.tsx                 Home: hero, about, work, capabilities, experience
+    work/[slug]/page.tsx     Case studies (statically generated)
+    opengraph-image.tsx      Generated social cards (also per case study)
+    sitemap.ts, robots.ts    SEO routes
+    template.tsx             Route-enter transition
+  components/
+    home/                    Home page sections
+    work/                    Case-study pieces (pipeline diagram, schematic, cursor label)
+    motion/                  Motion primitives (LineReveal, Reveal, WordScroll, ScreenFrame, Magnetic)
+    Header, Contact, SmoothScroll, …
+  lib/
+    site.ts                  Profile, experience, education, capabilities, links
+    projects.ts              Case-study content
+  assets/                    Portrait, project screenshots, OG font (Instrument Serif, OFL)
+public/abbas-khalil-resume.pdf
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+**Content lives in `src/lib/site.ts` and `src/lib/projects.ts`.** To add a project, add an entry to `projects`. Its page, sitemap entry and social card are generated automatically.
 
-## Learn More
+## Configuration
 
-To learn more about Next.js, take a look at the following resources:
+Set `NEXT_PUBLIC_SITE_URL` (for example `https://your-domain.com`) so canonical URLs, the sitemap and Open Graph images use the production domain. On Vercel the production URL is detected automatically.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Design system
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+- **Theme:** warm paper background, ink-black type, one rose accent. Tokens are CSS variables in `globals.css`.
+- **Type:** Bricolage Grotesque ExtraBold for display (with a rough-ink SVG filter on desktop), Inter Tight for text, Caveat for handwritten notes.
+- **Hero:** studio portrait flanked by the name, floating tech-logo tiles with pointer parallax, hand-drawn scribbles that ink themselves in.
+- **Illustration:** `components/ui/Doodles.tsx` (scribbles, arrows, underlines, circles, sparkles, tape); section doodles draw when scrolled into view (`InkObserver`).
+- **Stack:** `lib/stack.ts` maps résumé skills to logos, rendered by `components/ui/TechIcon.tsx`.
 
-## Deploy on Vercel
+## Verification builds
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+`NEXT_DIST_DIR=.next-verify npm run build` builds into a separate folder, so it never clashes with a running `npm run dev`.
